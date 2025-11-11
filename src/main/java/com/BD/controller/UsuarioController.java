@@ -1,7 +1,6 @@
 package com.BD.controller;
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -13,25 +12,28 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.BD.entity.UsuarioE;
-import com.BD.service.UsuarioS;
+import com.BD.entity.UsuarioEntity;
+import com.BD.service.UsuarioService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
+@Tag(name = "usuario", description = "API REST DE GERENCIAMENTO DE USUÁRIOS")
 @RestController
 @RequestMapping("/usuario")
 public class UsuarioController {
 
-	private final UsuarioS serviceUsuario;
+	private final UsuarioService serviceUsuario;
 
-    @Autowired
-    public UsuarioController(UsuarioS serviceUsuario) {
+    public UsuarioController(UsuarioService serviceUsuario) {
     	this.serviceUsuario = serviceUsuario;
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UsuarioE> buscaPorId(@PathVariable Long id) {
-        UsuarioE usuario = serviceUsuario.getUsuarioById(id);
+    @Operation (summary = "Localizar usuário por ID")
+    public ResponseEntity<UsuarioEntity> buscaPorId(@PathVariable Long id) {
+        UsuarioEntity usuario = serviceUsuario.getUsuarioById(id);
         if (usuario != null) {
             return ResponseEntity.ok(usuario);
         } else {
@@ -39,21 +41,24 @@ public class UsuarioController {
         }
     }
 
-    @GetMapping
-    public ResponseEntity<List<UsuarioE>> buscaTodos() {
-        List<UsuarioE> usuarios = serviceUsuario.getAllUsuarios();
+    @GetMapping("/")
+    @Operation (summary = "Apresenta todos os usuário")
+    public ResponseEntity<List<UsuarioEntity>> buscaTodos() {
+        List<UsuarioEntity> usuarios = serviceUsuario.getAllUsuarios();
         return ResponseEntity.ok(usuarios);
     }
 
     @PostMapping
-    public ResponseEntity<UsuarioE> salvar(@RequestBody @Valid UsuarioE usuario) {
-        UsuarioE salvo = serviceUsuario.salvarUsuario(usuario);
+    @Operation (summary = "Apresenta todos os usuários")
+    public ResponseEntity<UsuarioEntity> salvar(@RequestBody @Valid UsuarioEntity usuario) {
+        UsuarioEntity salvo = serviceUsuario.salvarUsuario(usuario);
         return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UsuarioE> atualizar(@PathVariable Long id, @RequestBody UsuarioE usuario) {
-        UsuarioE atualizado = serviceUsuario.updateUsuario(id, usuario);
+    @Operation (summary = "Alterar um usuário")
+    public ResponseEntity<UsuarioEntity> atualizar(@PathVariable Long id, @RequestBody UsuarioEntity usuario) {
+        UsuarioEntity atualizado = serviceUsuario.updateUsuario(id, usuario);
         if (atualizado != null) {
             return ResponseEntity.ok(atualizado);
         } else {
@@ -62,6 +67,7 @@ public class UsuarioController {
     }
 
     @DeleteMapping("/{id}")
+    @Operation (summary = "Exclui um usuário")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
         boolean apagado = serviceUsuario.deleteUsuario(id);
         if (apagado) {

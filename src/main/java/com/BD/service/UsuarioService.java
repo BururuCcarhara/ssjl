@@ -6,34 +6,34 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import com.BD.entity.UsuarioE;
-import com.BD.repository.UsuarioR;
+import com.BD.entity.UsuarioEntity;
+import com.BD.repository.UsuarioRepository;
 
 @Service
-public class UsuarioS {
+public class UsuarioService {
 	  
-	private final UsuarioR usuarioRepository;
+	private final UsuarioRepository usuarioRepository;
 
 	    @Autowired
-	    public UsuarioS(UsuarioR usuarioRepository) {
+	    public UsuarioService(UsuarioRepository usuarioRepository) {
 	        this.usuarioRepository = usuarioRepository;
 	    }
 
-	    public List<UsuarioE> getAllUsuarios() {
+	    public List<UsuarioEntity> getAllUsuarios() {
 	        return usuarioRepository.findAll();
 	    }
 
-	    public UsuarioE getUsuarioById(Long id) {
-	        Optional<UsuarioE> usuario = usuarioRepository.findById(id);
+	    public UsuarioEntity getUsuarioById(Long id) {
+	        Optional<UsuarioEntity> usuario = usuarioRepository.findById(id);
 	        return usuario.orElse(null);
 	    }
 
-	    public UsuarioE salvarUsuario(UsuarioE usuario) {
+	    public UsuarioEntity salvarUsuario(UsuarioEntity usuario) {
 	        return usuarioRepository.save(usuario);
 	    }
 
-	    public UsuarioE updateUsuario(Long id, UsuarioE updatedUsuario) {
-	        Optional<UsuarioE> existingUsuario = usuarioRepository.findById(id);
+	    public UsuarioEntity updateUsuario(Long id, UsuarioEntity updatedUsuario) {
+	        Optional<UsuarioEntity> existingUsuario = usuarioRepository.findById(id);
 	        if (existingUsuario.isPresent()) {
 	            updatedUsuario.setId(id);
 	            return usuarioRepository.save(updatedUsuario);
@@ -42,7 +42,7 @@ public class UsuarioS {
 	    }
 
 	    public boolean deleteUsuario(Long id) {
-	        Optional<UsuarioE> existingUsuario = usuarioRepository.findById(id);
+	        Optional<UsuarioEntity> existingUsuario = usuarioRepository.findById(id);
 	        if (existingUsuario.isPresent()) {
 	            usuarioRepository.deleteById(id);
 	            return true;
